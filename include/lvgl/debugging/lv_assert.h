@@ -38,6 +38,7 @@ extern "C" {
 /**********************
  *      MACROS
  **********************/
+#if LV_USE_ASSERT
 
 #define LV_ASSERT(expr)                                        \
     do {                                                       \
@@ -62,6 +63,13 @@ extern "C" {
             LV_ASSERT_HANDLER                                                           \
         }                                                                               \
     } while(0)
+#else
+
+#define LV_ASSERT(expr)
+#define LV_ASSERT_MSG(expr, msg)
+#define LV_ASSERT_FORMAT_MSG(expr, format, ...)
+
+#endif /* LV_USE_ASSERT */
 
 /*-----------------
  * ASSERTS

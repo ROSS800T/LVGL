@@ -3487,22 +3487,27 @@ config LV_GLOBAL_CUSTOM_INCLUDE
 endif #LV_ENABLE_GLOBAL_CUSTOM
 
 menu "Asserts"
+	config LV_USE_ASSERT
+		bool "LV_ASSERT"
+
+	if LV_USE_ASSERT
+
 	config LV_USE_ASSERT_NULL
-		bool "NULL checks (very fast, recommended)"
+		bool "LV_ASSERT_NULL"
 		default y
 
 	config LV_USE_ASSERT_MALLOC
-		bool "Allocation success checks (very fast, recommended)"
+		bool "LV_ASSERT_MALLOC"
 		default y
 
 	config LV_USE_ASSERT_STYLE
-		bool "Style init checks (very fast, recommended)"
+		bool "LV_ASSERT_STYLE"
 
 	config LV_USE_ASSERT_MEM_INTEGRITY
-		bool "lv_mem integrity checks (slow)"
+		bool "LV_ASSERT_MEM_INTEGRITY"
 
 	config LV_USE_ASSERT_OBJ
-		bool "Widget validity checks (slow)"
+		bool "LV_ASSERT_OBJ"
 
 	config LV_ASSERT_HANDLER_INCLUDE
 		string "Assert handler header [DEPRECATED: use LV_ASSERT_CUSTOM_INCLUDE]"
@@ -3551,6 +3556,7 @@ menu "Asserts"
 		    Statement to execute when an assertion fails.
 		    e.g. #define LV_ASSERT_HANDLER my_assert_failed(__FILE__, __LINE__);
 
+	endif #LV_USE_ASSERT
 endmenu
 
 menu "Argument Checks"
