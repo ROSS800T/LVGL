@@ -4404,6 +4404,14 @@
     #endif
 #endif
 
+#ifndef LV_USE_ASSERT
+    #ifdef CONFIG_LV_USE_ASSERT
+        #define LV_USE_ASSERT CONFIG_LV_USE_ASSERT
+    #else
+        #define LV_USE_ASSERT 0
+    #endif
+#endif
+
 #ifndef LV_USE_ASSERT_NULL
     #ifdef LV_KCONFIG_PRESENT
         #ifdef CONFIG_LV_USE_ASSERT_NULL
@@ -4412,7 +4420,7 @@
             #define LV_USE_ASSERT_NULL 0
         #endif
     #else
-        #define LV_USE_ASSERT_NULL 1
+          #define LV_USE_ASSERT_NULL LV_USE_ASSERT
     #endif
 #endif
 
@@ -4424,7 +4432,7 @@
             #define LV_USE_ASSERT_MALLOC 0
         #endif
     #else
-        #define LV_USE_ASSERT_MALLOC 1
+          #define LV_USE_ASSERT_MALLOC LV_USE_ASSERT
     #endif
 #endif
 
@@ -5477,6 +5485,26 @@ LV_EXPORT_CONST_INT(LV_DRAW_BUF_ALIGN);
 
 #if LV_GLOBAL_USE_CUSTOM_INCLUDE && !(LV_ENABLE_GLOBAL_CUSTOM)
     #error "LV_GLOBAL_USE_CUSTOM_INCLUDE requires LV_ENABLE_GLOBAL_CUSTOM (Kconfig depends on)"
+#endif
+
+#if LV_USE_ASSERT_STYLE && !(LV_USE_ASSERT)
+    #error "LV_USE_ASSERT_STYLE requires LV_USE_ASSERT (Kconfig depends on)"
+#endif
+
+#if LV_USE_ASSERT_MEM_INTEGRITY && !(LV_USE_ASSERT)
+    #error "LV_USE_ASSERT_MEM_INTEGRITY requires LV_USE_ASSERT (Kconfig depends on)"
+#endif
+
+#if LV_USE_ASSERT_OBJ && !(LV_USE_ASSERT)
+    #error "LV_USE_ASSERT_OBJ requires LV_USE_ASSERT (Kconfig depends on)"
+#endif
+
+#if LV_DISABLE_ASSERT_HANDLER_INCLUDE_WARNING && !(LV_USE_ASSERT)
+    #error "LV_DISABLE_ASSERT_HANDLER_INCLUDE_WARNING requires LV_USE_ASSERT (Kconfig depends on)"
+#endif
+
+#if LV_ASSERT_USE_CUSTOM_INCLUDE && !(LV_USE_ASSERT)
+    #error "LV_ASSERT_USE_CUSTOM_INCLUDE requires LV_USE_ASSERT (Kconfig depends on)"
 #endif
 
 #if LV_CHECK_ARG_ASSERT_ON_FAIL && !(LV_USE_CHECK_ARG)

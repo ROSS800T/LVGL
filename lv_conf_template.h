@@ -2300,19 +2300,23 @@
 #endif /*LV_GLOBAL_USE_CUSTOM_INCLUDE*/
 #endif /*LV_ENABLE_GLOBAL_CUSTOM*/
 
-/** NULL checks (very fast, recommended) */
+/** LV_ASSERT */
+#define LV_USE_ASSERT 0
+
+#if LV_USE_ASSERT
+/** LV_ASSERT_NULL */
 #define LV_USE_ASSERT_NULL 1
 
-/** Allocation success checks (very fast, recommended) */
+/** LV_ASSERT_MALLOC */
 #define LV_USE_ASSERT_MALLOC 1
 
-/** Style init checks (very fast, recommended) */
+/** LV_ASSERT_STYLE */
 #define LV_USE_ASSERT_STYLE 0
 
-/** lv_mem integrity checks (slow) */
+/** LV_ASSERT_MEM_INTEGRITY */
 #define LV_USE_ASSERT_MEM_INTEGRITY 0
 
-/** Widget validity checks (slow) */
+/** LV_ASSERT_OBJ */
 #define LV_USE_ASSERT_OBJ 0
 
 /** Disable warning saying `LV_ASSERT_HANDLER_INCLUDE` is deprecated.
@@ -2345,6 +2349,7 @@
 #define LV_ASSERT_CUSTOM_INCLUDE ""
 
 #endif /*LV_ASSERT_USE_CUSTOM_INCLUDE*/
+#endif /*LV_USE_ASSERT*/
 
 /** LV_CHECK_ARG validates function arguments at runtime: a failed check
  *  logs a warning and executes the specified action. When disabled all
